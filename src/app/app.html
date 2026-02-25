@@ -1,0 +1,32 @@
+<div class="floating-stage" aria-hidden="true">
+  <span class="floating-shape shape-one"></span>
+  <span class="floating-shape shape-two"></span>
+  <span class="floating-shape shape-three"></span>
+</div>
+
+<header class="header">
+  <a class="brand" routerLink="/" aria-label="RUSHI PDF Home">
+    <span class="brand-rushi">RUSHI</span>
+    <span class="brand-pdf-wrap">
+      <span class="brand-line"></span>
+      <span class="brand-text">PDF</span>
+      <span class="brand-line"></span>
+    </span>
+  </a>
+
+  <nav class="nav" aria-label="Main navigation">
+    <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    <a class="nav-link" routerLink="/toolbar" routerLinkActive="active">Tools</a>
+    <a class="nav-link" routerLink="/editor" routerLinkActive="active">Editor</a>
+  </nav>
+
+  <a routerLink="/login" [queryParams]="{ mode: 'login' }" class="header-action" aria-label="Login">
+    Login
+  </a>
+</header>
+
+<main class="route-shell">
+  <div class="route-stage" [@routeTransition]="getRouteAnimationData(outlet)">
+    <router-outlet #outlet="outlet"></router-outlet>
+  </div>
+</main>

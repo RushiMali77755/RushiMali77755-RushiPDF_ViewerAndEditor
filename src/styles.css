@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* Global black/white brand system and shared design tokens. */
+:root {
+  --color-black: #0b0b0d;
+  --color-white: #ffffff;
+  --color-dark-gray: #2a2a30;
+  --color-light-gray: #f3f3f5;
+  --brand-texture: linear-gradient(145deg, #0b0b0d 0%, #16161a 100%);
+  --font-family-sans: 'Inter', 'Segoe UI', sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.75rem;
+  --font-size-2xl: 2.4rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --radius-sm: 0.4rem;
+  --radius-md: 0.8rem;
+  --radius-lg: 1.2rem;
+  --elevation-1: 0 10px 24px rgba(0, 0, 0, 0.08);
+  --elevation-2: 0 20px 42px rgba(0, 0, 0, 0.14);
+  --elevation-3: 0 30px 62px rgba(0, 0, 0, 0.2);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-md);
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  color: var(--color-black);
+  background: radial-gradient(1000px 420px at -5% -10%, rgba(0, 0, 0, 0.05), transparent 72%),
+    radial-gradient(960px 440px at 105% 110%, rgba(0, 0, 0, 0.06), transparent 74%), var(--color-light-gray);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: var(--color-black);
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, var(--font-size-2xl));
+  line-height: 1.08;
+}
+
+h2 {
+  font-size: clamp(1.35rem, 2.5vw, var(--font-size-xl));
+  line-height: 1.15;
+}
+
+h3 {
+  font-size: clamp(1.1rem, 1.8vw, var(--font-size-lg));
+  line-height: 1.22;
+}
+
+p {
+  margin: 0;
+  color: var(--color-dark-gray);
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--color-black);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  :root {
+    --color-black: CanvasText;
+    --color-white: Canvas;
+    --color-dark-gray: CanvasText;
+    --color-light-gray: Canvas;
+  }
+
+  * {
+    forced-color-adjust: auto;
+  }
+}

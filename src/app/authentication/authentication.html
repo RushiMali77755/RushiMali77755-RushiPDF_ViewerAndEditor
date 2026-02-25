@@ -1,0 +1,224 @@
+<main class="auth-shell" aria-labelledby="auth-heading">
+  <section class="auth-layout">
+    <aside class="illustration-panel" aria-hidden="true">
+      <div class="illus-scene">
+        <div class="desk"></div>
+        <div class="monitor">
+          <span class="line"></span>
+          <span class="line short"></span>
+          <span class="line"></span>
+        </div>
+        <div class="chair"></div>
+        <div class="plant"></div>
+      </div>
+    </aside>
+
+    <section class="form-panel">
+      <div class="mode-switch" role="tablist" aria-label="Authentication mode">
+        <button
+          type="button"
+          role="tab"
+          class="mode-button"
+          [class.active]="mode === 'login'"
+          [attr.aria-selected]="mode === 'login'"
+          (click)="setMode('login')"
+        >
+          Sign In
+        </button>
+        <button
+          type="button"
+          role="tab"
+          class="mode-button"
+          [class.active]="mode === 'register'"
+          [attr.aria-selected]="mode === 'register'"
+          (click)="setMode('register')"
+        >
+          Sign Up
+        </button>
+      </div>
+
+      <form *ngIf="mode === 'login'" class="auth-form" [formGroup]="loginForm" (ngSubmit)="handleLoginSubmit()" novalidate>
+        <h2 id="auth-heading">Sign In</h2>
+        <p class="subtext">Enter your credentials to access your workspace.</p>
+
+        <div class="field-stack">
+          <div class="input-field" [class.invalid]="isLoginFieldInvalid('email')">
+            <input
+              id="login-email"
+              type="email"
+              placeholder="Username or email"
+              formControlName="email"
+              autocomplete="email"
+              [attr.aria-invalid]="isLoginFieldInvalid('email')"
+            />
+          </div>
+          <small class="feedback" *ngIf="getLoginFieldError('email') as emailError">{{ emailError }}</small>
+        </div>
+
+        <div class="field-stack">
+          <div class="input-field password" [class.invalid]="isLoginFieldInvalid('password')">
+            <input
+              id="login-password"
+              [type]="loginPasswordInputType"
+              placeholder="Password"
+              formControlName="password"
+              autocomplete="current-password"
+              [attr.aria-invalid]="isLoginFieldInvalid('password')"
+            />
+            <button
+              type="button"
+              class="toggle-button"
+              [attr.aria-label]="showLoginPassword ? 'Hide password' : 'Show password'"
+              (click)="togglePasswordVisibility('login')"
+            >
+              {{ showLoginPassword ? 'Hide' : 'Show' }}
+            </button>
+          </div>
+          <small class="feedback" *ngIf="getLoginFieldError('password') as passwordError">{{ passwordError }}</small>
+        </div>
+
+        <div class="meta-row">
+          <label class="remember">
+            <input type="checkbox" />
+            <span>Remember me</span>
+          </label>
+          <a class="text-link" [routerLink]="['/forgot-password']" [queryParams]="forgotPasswordQueryParams">
+            Forgot Password
+          </a>
+        </div>
+
+        <p class="status-message error" *ngIf="loginErrorMessage" role="alert">
+          {{ loginErrorMessage }}
+        </p>
+
+        <button class="primary-button" type="submit" [disabled]="isLoginSubmitting">
+          <span *ngIf="!isLoginSubmitting">Log In</span>
+          <span class="loading-state" *ngIf="isLoginSubmitting">
+            <span class="spinner" aria-hidden="true"></span>
+            Signing in...
+          </span>
+        </button>
+
+        <p class="alt-divider">or login with</p>
+        <div class="social-row" aria-label="Social login options">
+          <button class="social-btn facebook" type="button">f</button>
+          <button class="social-btn twitter" type="button">t</button>
+          <button class="social-btn google" type="button">G</button>
+        </div>
+      </form>
+
+      <form
+        *ngIf="mode === 'register'"
+        class="auth-form"
+        [formGroup]="registerForm"
+        (ngSubmit)="handleRegisterSubmit()"
+        novalidate
+      >
+        <h2 id="auth-heading">Sign Up</h2>
+        <p class="subtext">Create your account and start managing PDFs quickly.</p>
+
+        <div class="field-stack">
+          <div class="input-field" [class.invalid]="isRegisterFieldInvalid('fullName')">
+            <input
+              id="register-name"
+              type="text"
+              placeholder="Full name"
+              formControlName="fullName"
+              autocomplete="name"
+              [attr.aria-invalid]="isRegisterFieldInvalid('fullName')"
+            />
+          </div>
+          <small class="feedback" *ngIf="getRegisterFieldError('fullName') as nameError">{{ nameError }}</small>
+        </div>
+
+        <div class="field-stack">
+          <div class="input-field" [class.invalid]="isRegisterFieldInvalid('email')">
+            <input
+              id="register-email"
+              type="email"
+              placeholder="Email address"
+              formControlName="email"
+              autocomplete="email"
+              [attr.aria-invalid]="isRegisterFieldInvalid('email')"
+            />
+          </div>
+          <small class="feedback" *ngIf="getRegisterFieldError('email') as registerEmailError">
+            {{ registerEmailError }}
+          </small>
+        </div>
+
+        <div class="field-stack">
+          <div class="input-field password" [class.invalid]="isRegisterFieldInvalid('password')">
+            <input
+              id="register-password"
+              [type]="registerPasswordInputType"
+              placeholder="Password"
+              formControlName="password"
+              autocomplete="new-password"
+              [attr.aria-invalid]="isRegisterFieldInvalid('password')"
+            />
+            <button
+              type="button"
+              class="toggle-button"
+              [attr.aria-label]="showRegisterPassword ? 'Hide password' : 'Show password'"
+              (click)="togglePasswordVisibility('register')"
+            >
+              {{ showRegisterPassword ? 'Hide' : 'Show' }}
+            </button>
+          </div>
+          <small class="feedback" *ngIf="getRegisterFieldError('password') as registerPasswordError">
+            {{ registerPasswordError }}
+          </small>
+        </div>
+
+        <div class="field-stack">
+          <div class="input-field password" [class.invalid]="isRegisterFieldInvalid('confirmPassword')">
+            <input
+              id="register-confirm-password"
+              [type]="registerConfirmPasswordInputType"
+              placeholder="Confirm password"
+              formControlName="confirmPassword"
+              autocomplete="new-password"
+              [attr.aria-invalid]="isRegisterFieldInvalid('confirmPassword')"
+            />
+            <button
+              type="button"
+              class="toggle-button"
+              [attr.aria-label]="showRegisterConfirmPassword ? 'Hide password' : 'Show password'"
+              (click)="togglePasswordVisibility('confirmRegister')"
+            >
+              {{ showRegisterConfirmPassword ? 'Hide' : 'Show' }}
+            </button>
+          </div>
+          <small class="feedback" *ngIf="getRegisterFieldError('confirmPassword') as registerConfirmPasswordError">
+            {{ registerConfirmPasswordError }}
+          </small>
+          <small class="feedback" *ngIf="getRegisterPasswordMismatchError() as mismatchError">
+            {{ mismatchError }}
+          </small>
+        </div>
+
+        <label class="terms-row" [class.invalid]="isRegisterFieldInvalid('acceptTerms')">
+          <input type="checkbox" formControlName="acceptTerms" [attr.aria-invalid]="isRegisterFieldInvalid('acceptTerms')" />
+          <span>I agree to terms and privacy policy.</span>
+        </label>
+        <small class="feedback" *ngIf="getRegisterFieldError('acceptTerms') as termsError">{{ termsError }}</small>
+
+        <p class="status-message success" *ngIf="registerSuccessMessage" role="status">
+          {{ registerSuccessMessage }}
+        </p>
+        <p class="status-message error" *ngIf="registerErrorMessage" role="alert">
+          {{ registerErrorMessage }}
+        </p>
+
+        <button class="primary-button" type="submit" [disabled]="isRegisterSubmitting">
+          <span *ngIf="!isRegisterSubmitting">Create Account</span>
+          <span class="loading-state" *ngIf="isRegisterSubmitting">
+            <span class="spinner" aria-hidden="true"></span>
+            Creating...
+          </span>
+        </button>
+      </form>
+    </section>
+  </section>
+</main>

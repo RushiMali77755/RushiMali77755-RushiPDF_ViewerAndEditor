@@ -1,0 +1,30 @@
+<main class="tools-page" aria-labelledby="tools-heading">
+  <section class="tools-shell">
+    <header class="tools-header">
+      <p class="tools-eyebrow">TOOLS</p>
+      <h1 id="tools-heading">PDF Tool Suite</h1>
+      <p class="tools-subtext">Choose a tool to continue your document workflow.</p>
+    </header>
+
+    <section class="tools-grid" aria-label="PDF tools">
+      <button
+        type="button"
+        class="tool-card"
+        *ngFor="let tool of tools; let i = index; trackBy: trackBySlug"
+        [style.--stagger-index]="i"
+        (click)="onToolSelect(tool)"
+        [attr.aria-label]="'Open ' + tool.title"
+      >
+        <span class="tool-icon" aria-hidden="true">
+          <svg class="doc-svg" viewBox="0 0 24 24" focusable="false">
+            <path d="M6 2h8l4 4v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"></path>
+            <path d="M14 2v4h4"></path>
+          </svg>
+          <span class="tool-glyph">{{ tool.glyph }}</span>
+        </span>
+        <span class="tool-title">{{ tool.title }}</span>
+        <span class="tool-arrow" aria-hidden="true">&#8250;</span>
+      </button>
+    </section>
+  </section>
+</main>

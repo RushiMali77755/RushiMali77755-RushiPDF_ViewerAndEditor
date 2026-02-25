@@ -1,0 +1,68 @@
+.tools-page {
+  min-height: calc(100vh - 5rem);
+  padding: clamp(1rem, 3vw, 2rem) 1rem;
+}
+
+.tools-shell {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  display: grid;
+  gap: var(--space-5);
+}
+
+.tools-header {
+  text-align: center;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.tools-eyebrow {
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: rgba(42, 42, 48, 0.74);
+}
+
+.tools-header h1 {
+  margin: 0;
+  color: var(--color-black);
+}
+
+.tools-subtext {
+  margin: 0;
+  color: rgba(42, 42, 48, 0.75);
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.tool-card {
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  background: var(--color-white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--elevation-1);
+  padding: var(--space-5);
+  display: grid;
+  gap: var(--space-2);
+}
+
+.tool-card h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--color-black);
+}
+
+.tool-card p {
+  margin: 0;
+  color: rgba(42, 42, 48, 0.8);
+}
+
+@media (max-width: 960px) {
+  .tools-grid {
+    grid-template-columns: 1fr;
+  }
+}
