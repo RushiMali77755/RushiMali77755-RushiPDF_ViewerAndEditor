@@ -1,8 +1,13 @@
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Component, DestroyRef, inject } from '@angular/core';
+import { Component, DestroyRef, PLATFORM_ID, inject } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { firstValueFrom } from 'rxjs';
+import { AuthService } from '../core/auth/auth.service';
+import { OAuthProvider } from '../core/auth/auth.types';
+import { getApiErrorMessage } from '../core/http/api-error.utils';
+import { GlobalErrorService } from '../core/http/global-error.service';
 import {
   ValidationMessageMap,
   getControlErrorMessage,
@@ -38,6 +43,9 @@ export class Authentication {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly authService = inject(AuthService);
+  private readonly globalErrorService = inject(GlobalErrorService);
+  private readonly platformId = inject(PLATFORM_ID);
 
   mode: AuthMode = 'login';
 
@@ -111,6 +119,13 @@ export class Authentication {
       if (nextMode !== this.mode) {
         this.mode = nextMode;
         this.clearStatusMessages();
+      }
+
+      const reason = queryParams.get('reason');
+      if (reason === 'sessionExpired') {
+        this.loginErrorMessage = 'Session expired. Please sign in again.';
+      } else if (reason === 'oauthFailed') {
+        this.loginErrorMessage = 'OAuth sign-in failed. Please try again.';
       }
     });
   }
@@ -202,10 +217,14 @@ export class Authentication {
 
     try {
       const payload = this.loginForm.getRawValue();
-      await this.simulateNetworkRequest(payload.email.includes('fail'));
-      console.log('Login payload ready for API integration:', payload);
-    } catch {
-      this.loginErrorMessage = 'Unable to sign in right now. Please try again in a moment.';
+      await firstValueFrom(this.authService.login(payload.email, payload.password));
+      this.globalErrorService.clear();
+      await this.router.navigateByUrl('/toolbar');
+    } catch (error: unknown) {
+      this.loginErrorMessage = getApiErrorMessage(
+        error,
+        'Unable to sign in right now. Please try again in a moment.'
+      );
     } finally {
       this.isLoginSubmitting = false;
     }
@@ -224,32 +243,35 @@ export class Authentication {
 
     try {
       const payload = this.registerForm.getRawValue();
-      await this.simulateNetworkRequest(payload.email.includes('fail'));
-      this.registerSuccessMessage = 'Account created. You can now sign in with your credentials.';
-      console.log('Register payload ready for API integration:', payload);
-      this.setMode('login');
-    } catch {
-      this.registerErrorMessage = 'Unable to create account right now. Please try again.';
+      await firstValueFrom(
+        this.authService.register({
+          fullName: payload.fullName,
+          email: payload.email,
+          password: payload.password
+        })
+      );
+      this.globalErrorService.clear();
+      await this.router.navigateByUrl('/toolbar');
+    } catch (error: unknown) {
+      this.registerErrorMessage = getApiErrorMessage(error, 'Unable to create account right now. Please try again.');
     } finally {
       this.isRegisterSubmitting = false;
     }
   }
 
+  startOAuthLogin(provider: OAuthProvider): void {
+    this.clearStatusMessages();
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+
+    const authorizationUrl = this.authService.getOAuthAuthorizationUrl(provider);
+    window.location.assign(authorizationUrl);
+  }
+
   private clearStatusMessages(): void {
     this.loginErrorMessage = null;
     this.registerErrorMessage = null;
-  }
-
-  private simulateNetworkRequest(shouldFail: boolean): Promise<void> {
-    return new Promise((resolve, reject) => {
-      setTimeout(() => {
-        if (shouldFail) {
-          reject(new Error('Simulated request failure.'));
-          return;
-        }
-
-        resolve();
-      }, 950);
-    });
+    this.registerSuccessMessage = null;
   }
 }

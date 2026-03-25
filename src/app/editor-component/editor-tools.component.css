@@ -1,0 +1,105 @@
+:host {
+  display: block;
+}
+
+.editor-tools {
+  position: sticky;
+  top: 13.6rem;
+  z-index: 33;
+  border: 1px solid #d7dce3;
+  border-top: 0;
+  border-radius: 0 0 0.95rem 0.95rem;
+  background: #f6f8fb;
+}
+
+.tool-list {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  overflow-x: auto;
+  padding: 0.45rem 0.7rem;
+}
+
+.tool-card,
+.tool-chip {
+  border: 1px solid transparent;
+  background: transparent;
+  color: #253041;
+  border-radius: 0.62rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.2rem;
+  padding: 0.35rem 0.62rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.tool-card:hover,
+.tool-chip:hover {
+  background: #ffffff;
+  border-color: #cfd6df;
+  transform: translateY(-1px);
+}
+
+.tool-card.active {
+  background: #ffffff;
+  border-color: #cfd6df;
+  box-shadow: 0 7px 18px rgba(18, 34, 63, 0.1);
+}
+
+.tool-chip.active-static {
+  background: #fdeff4;
+  border-color: #f5c7d5;
+  color: #bc1e4a;
+  font-weight: 700;
+}
+
+.tool-icon {
+  min-width: 1.6rem;
+  min-height: 1.6rem;
+  border-radius: 0.5rem;
+  border: 1px solid #ced6e1;
+  background: #ffffff;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #2a3548;
+}
+
+.tool-label,
+.tool-chip {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.tool-card:focus-visible,
+.tool-chip:focus-visible {
+  outline: 2px solid #2e5bff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 860px) {
+  .editor-tools {
+    top: 11.95rem;
+    border-radius: 0 0 0.75rem 0.75rem;
+  }
+
+  .tool-list {
+    padding: 0.4rem 0.48rem;
+  }
+
+  .tool-card,
+  .tool-chip {
+    min-height: 2.05rem;
+    padding: 0.32rem 0.52rem;
+  }
+
+  .tool-label,
+  .tool-chip {
+    font-size: 0.75rem;
+  }
+}

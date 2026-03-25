@@ -1,0 +1,39 @@
+<section class="editor-canvas" aria-label="PDF canvas">
+  <header class="canvas-head">
+    <div>
+      <p class="canvas-title">Document Canvas</p>
+      <p class="canvas-meta">{{ fileName }} | Page {{ currentPage }} of {{ totalPages || 1 }}</p>
+    </div>
+  </header>
+
+  <section class="canvas-workspace">
+    @if (isLoading && !pdfPreviewUrl) {
+      <div class="pdf-skeleton" aria-label="Loading document">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    } @else if (renderErrorMessage) {
+      <div class="canvas-error" role="alert">
+        {{ renderErrorMessage }}
+      </div>
+    } @else if (pdfPreviewUrl) {
+      <div class="pdf-workspace">
+        <article class="pdf-page" [class.is-rendering]="isPageRendering">
+          <canvas #pdfPageCanvas class="pdf-page-canvas" aria-label="Rendered PDF page"></canvas>
+          <div #pdfTextLayer class="pdf-text-layer" aria-label="Selectable text layer"></div>
+          @if (isPageRendering) {
+            <div class="page-render-overlay" aria-label="Rendering page">
+              <div class="overlay-skeleton">
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+          }
+        </article>
+      </div>
+    } @else {
+      <div class="canvas-empty">No PDF loaded. Upload a file on Home to start editing.</div>
+    }
+  </section>
+</section>

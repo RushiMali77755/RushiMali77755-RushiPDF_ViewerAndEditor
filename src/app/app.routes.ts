@@ -5,6 +5,7 @@ import { ToolbarComponent } from './toolbar-component/toolbar-component';
 import { Authentication } from './authentication/authentication';
 import { ForgotPasswordComponent } from './forgot-password/forgot-password';
 import { ResetPasswordComponent } from './reset-password/reset-password';
+import { OAuthCallbackComponent } from './oauth-callback/oauth-callback';
 
 export const routes: Routes = [
   {
@@ -36,6 +37,11 @@ export const routes: Routes = [
     path: 'reset-password',
     component: ResetPasswordComponent,
     data: { animation: 'resetPassword' }
+  },
+  {
+    path: 'auth/callback',
+    component: OAuthCallbackComponent,
+    data: { animation: 'oauthCallback' }
   },
   {
     path: '**',

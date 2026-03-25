@@ -1,0 +1,35 @@
+<aside class="editor-sidebar" [class.collapsed]="collapsed" aria-label="Page navigation sidebar">
+  <header class="sidebar-head">
+    <h2>Pages</h2>
+    <button type="button" class="icon-btn" (click)="toggleCollapsed.emit()" aria-label="Collapse sidebar">
+      {{ collapsed ? '>>' : '<<' }}
+    </button>
+  </header>
+
+  @if (!collapsed) {
+    <section class="sidebar-actions">
+      <button type="button" class="mini-btn" (click)="addPage.emit()">Add</button>
+      <button type="button" class="mini-btn danger" (click)="deletePage.emit()">Delete</button>
+    </section>
+    <section class="manage-wrap">
+      <button type="button" class="manage-btn" disabled title="Coming soon">Manage Pages</button>
+    </section>
+  }
+
+  <section class="thumbnail-list" aria-label="Page thumbnails">
+    @for (page of pages; track page) {
+      <button
+        type="button"
+        class="thumb-btn"
+        [class.active]="currentPage === page"
+        (click)="selectPage.emit(page)"
+        [attr.aria-label]="'Page ' + page"
+      >
+        <span class="thumb-surface"></span>
+        @if (!collapsed) {
+          <span class="thumb-label">Page {{ page }}</span>
+        }
+      </button>
+    }
+  </section>
+</aside>

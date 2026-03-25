@@ -1,13 +1,51 @@
 <main class="editor-page" aria-labelledby="editor-heading">
-  <section class="editor-shell">
-    <header class="editor-header">
-      <p class="editor-eyebrow">EDITOR WORKSPACE</p>
-      <h1 id="editor-heading">Document Preview</h1>
-      <p class="editor-subtext">Your PDF editing canvas appears here without toolbox overlays.</p>
-    </header>
+  <app-editor-toolbar
+    [fileName]="selectedFileName"
+    [zoom]="zoom"
+    [sidebarCollapsed]="sidebarCollapsed"
+    (toggleSidebar)="toggleSidebar()"
+    (zoomIn)="zoomIn()"
+    (zoomOut)="zoomOut()"
+    (resetZoom)="resetZoom()"
+    (download)="downloadDocument()"
+  ></app-editor-toolbar>
 
-    <section class="pdf-canvas" aria-label="PDF preview area">
-      <div class="pdf-placeholder">PDF Preview Area</div>
-    </section>
+  <app-editor-tools
+    class="top-tools"
+    [activeToolId]="activeTool"
+    (toolChange)="setActiveTool($event)"
+  ></app-editor-tools>
+
+  <section class="editor-workspace" [class.sidebar-collapsed]="sidebarCollapsed" aria-label="Editor workspace">
+    <app-editor-sidebar
+      class="sidebar-pane"
+      [pages]="pages"
+      [currentPage]="currentPage"
+      [collapsed]="sidebarCollapsed"
+      (toggleCollapsed)="toggleSidebar()"
+      (selectPage)="setCurrentPage($event)"
+      (addPage)="addPage()"
+      (deletePage)="deletePage()"
+    ></app-editor-sidebar>
+    
+
+    <div
+      tabindex="0"
+      role="separator"
+      aria-label="Resizer handle"
+      aria-orientation="vertical"
+      aria-valuenow="8"
+      class="PSPDFKit-6dtj44vm5qz5vw1njqxgaem7na PSPDFKit-Sidebar-DraggerHandle sidebar-separator"
+      [class.hidden]="sidebarCollapsed"
+    ></div>
+
+    <app-editor-canvas
+      class="canvas-pane"
+      [fileName]="selectedFileName"
+      [pdfPreviewUrl]="pdfPreviewUrl"
+      [zoom]="zoom"
+      [isLoading]="isLoading"
+      [currentPage]="currentPage"
+    ></app-editor-canvas>
   </section>
 </main>

@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
+import { EditorSessionService } from '../core/document/editor-session.service';
 
 @Component({
   selector: 'app-upload',
@@ -17,7 +18,10 @@ export class UploadComponent {
   isDragOver = false;
   isStartingEditor = false;
 
-  constructor(private readonly router: Router) {}
+  constructor(
+    private readonly router: Router,
+    private readonly editorSessionService: EditorSessionService
+  ) {}
 
   get hasSelectedFile(): boolean {
     return !!this.selectedFile;
@@ -65,6 +69,7 @@ export class UploadComponent {
 
     this.isStartingEditor = true;
     try {
+      this.editorSessionService.setSelectedFile(this.selectedFile);
       await this.router.navigate(['/editor']);
     } finally {
       this.isStartingEditor = false;

@@ -1,0 +1,15 @@
+package com.rushi.pdf.document.repository;
+
+import com.rushi.pdf.document.domain.Document;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+public interface DocumentRepository extends JpaRepository<Document, UUID> {
+
+    List<Document> findAllByUserIdOrderByUpdatedAtDesc(UUID userId);
+
+    Optional<Document> findByIdAndUserId(UUID id, UUID userId);
+}

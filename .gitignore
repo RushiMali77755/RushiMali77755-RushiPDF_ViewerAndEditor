@@ -29,6 +29,9 @@ yarn-error.log
 !.vscode/mcp.json
 .history/*
 
+# Firebase local cache
+.firebase/
+
 # Miscellaneous
 /.angular/cache
 .sass-cache/
@@ -38,7 +41,22 @@ yarn-error.log
 testem.log
 /typings
 __screenshots__/
+*-run.log
 
 # System files
 .DS_Store
 Thumbs.db
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Backend build output
+backend/target/
+
+# Local backend runtime data (H2 file-based artifacts, etc.)
+backend/data/

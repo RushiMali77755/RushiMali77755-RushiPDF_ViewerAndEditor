@@ -1,6 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { animate, group, query, style, transition, trigger } from '@angular/animations';
-import { RouterModule, RouterOutlet } from '@angular/router';
+import { Router, RouterModule, RouterOutlet } from '@angular/router';
+import { AuthService } from './core/auth/auth.service';
+import { GlobalErrorService } from './core/http/global-error.service';
 
 const routeTransitionAnimation = trigger('routeTransition', [
   transition('* <=> *', [
@@ -39,7 +41,27 @@ const routeTransitionAnimation = trigger('routeTransition', [
   animations: [routeTransitionAnimation]
 })
 export class App {
+  protected readonly authService = inject(AuthService);
+  protected readonly globalErrorService = inject(GlobalErrorService);
+  private readonly router = inject(Router);
+
   getRouteAnimationData(outlet: RouterOutlet): string {
     return (outlet.activatedRouteData?.['animation'] as string | undefined) ?? 'default';
+  }
+
+  dismissGlobalError(): void {
+    this.globalErrorService.clear();
+  }
+
+  handleLogout(): void {
+    this.authService.logout().subscribe({
+      next: () => {
+        void this.router.navigateByUrl('/');
+      },
+      error: () => {
+        this.authService.clearSession();
+        void this.router.navigateByUrl('/');
+      }
+    });
   }
 }

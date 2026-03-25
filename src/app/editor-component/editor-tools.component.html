@@ -1,0 +1,19 @@
+<aside class="editor-tools" aria-label="Editing tools">
+  <section class="tool-list" role="toolbar" aria-label="Editor tools row">
+    <button type="button" class="tool-chip active-static" aria-label="Pages">Pages</button>
+    @for (tool of tools; track tool.id) {
+      <button
+        type="button"
+        class="tool-card"
+        [class.active]="tool.id === activeToolId"
+        (click)="toolChange.emit(tool.id)"
+      >
+        <span class="tool-icon">{{ tool.hint }}</span>
+        <span class="tool-label">{{ tool.name }}</span>
+      </button>
+    }
+    <button type="button" class="tool-chip" aria-label="More tools">More tools</button>
+    <button type="button" class="tool-chip" aria-label="Page layout">Page layout</button>
+    <button type="button" class="tool-chip" aria-label="Manage pages">Manage pages</button>
+  </section>
+</aside>

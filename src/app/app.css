@@ -47,6 +47,40 @@
   animation-delay: 6s;
 }
 
+.global-error {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 120;
+  width: min(720px, calc(100% - 2rem));
+  border: 1px solid var(--color-black);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.98);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  box-shadow: var(--elevation-1);
+}
+
+.global-error p {
+  margin: 0;
+  color: var(--color-black);
+  font-size: var(--font-size-sm);
+}
+
+.global-error-dismiss {
+  border: 1px solid var(--color-black);
+  background: var(--color-black);
+  color: var(--color-white);
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
 .header {
   position: sticky;
   top: 0;
@@ -174,6 +208,7 @@
   background: rgba(255, 255, 255, 0.9);
   font-size: var(--font-size-sm);
   font-weight: 600;
+  cursor: pointer;
   transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), background-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
     color 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -233,6 +268,12 @@
 }
 
 @media (max-width: 640px) {
+  .global-error {
+    top: 0.6rem;
+    width: calc(100% - 1rem);
+    padding: 0.65rem 0.75rem;
+  }
+
   .brand-rushi {
     min-width: 122px;
     font-size: 1.28rem;

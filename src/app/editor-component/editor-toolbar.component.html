@@ -1,0 +1,44 @@
+<header class="editor-toolbar" aria-label="Document editor toolbar">
+  <section class="toolbar-brand">
+    <button class="sidebar-toggle" type="button" (click)="toggleSidebar.emit()" aria-label="Toggle sidebar">
+      {{ sidebarCollapsed ? '⟫' : '⟪' }}
+    </button>
+    <div class="doc-meta">
+      <strong class="brand">RushiPDF Editor</strong>
+      <span class="file-name" [title]="fileName">{{ fileName }}</span>
+    </div>
+  </section>
+
+  <section class="top-actions" aria-label="Primary actions">
+    <button class="ghost-btn" type="button" (click)="onSearchSubmit()" aria-label="Search">Search</button>
+    <button class="ghost-btn" type="button" (click)="print.emit()" aria-label="Print">Print</button>
+    <button class="ghost-btn" type="button" (click)="download.emit()" aria-label="Download">Download</button>
+    <button class="share-btn" type="button" (click)="share.emit()" aria-label="Share">Share</button>
+    <button class="done-btn" type="button" (click)="done.emit()" aria-label="Done">Done</button>
+  </section>
+</header>
+
+<section class="editor-sub-toolbar" aria-label="Document controls">
+  <section class="left-controls">
+    <button class="mini-btn" type="button" (click)="undo.emit()" aria-label="Undo">Undo</button>
+    <button class="mini-btn" type="button" (click)="redo.emit()" aria-label="Redo">Redo</button>
+  </section>
+
+  <section class="zoom-block">
+    <button class="toolbar-btn" type="button" (click)="zoomOut.emit()" aria-label="Zoom out">-</button>
+    <button class="zoom-pill" type="button" (click)="resetZoom.emit()" aria-label="Reset zoom">{{ zoom }}%</button>
+    <button class="toolbar-btn" type="button" (click)="zoomIn.emit()" aria-label="Zoom in">+</button>
+  </section>
+
+  <section class="search-block">
+    <label for="editor-search" class="sr-only">Search</label>
+    <input
+      id="editor-search"
+      type="search"
+      placeholder="Search document"
+      [value]="searchQuery"
+      (input)="onSearchInput($event)"
+      (keyup.enter)="onSearchSubmit()"
+    />
+  </section>
+</section>

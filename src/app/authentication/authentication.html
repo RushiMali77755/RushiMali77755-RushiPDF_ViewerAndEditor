@@ -101,9 +101,9 @@
 
         <p class="alt-divider">or login with</p>
         <div class="social-row" aria-label="Social login options">
-          <button class="social-btn facebook" type="button">f</button>
-          <button class="social-btn twitter" type="button">t</button>
-          <button class="social-btn google" type="button">G</button>
+          <button class="social-btn facebook" type="button" aria-label="Continue with Facebook" (click)="startOAuthLogin('facebook')">f</button>
+          <button class="social-btn twitter" type="button" aria-label="Continue with Twitter" (click)="startOAuthLogin('twitter')">t</button>
+          <button class="social-btn google" type="button" aria-label="Continue with Google" (click)="startOAuthLogin('google')">G</button>
         </div>
       </form>
 
